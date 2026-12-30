@@ -93,6 +93,7 @@ export function layout(ctx, { root, title, description, body, active = '', path,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="dateUpdate" content="${new Date().toISOString().slice(0, 10)}">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
 <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
