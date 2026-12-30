@@ -1,0 +1,12 @@
+# 构建产物（GitHub Actions 每次发布时重新生成）
+dist/
+# 本地预览的截图与日志
+.shots/
+# 从网上抓的原始数据（API JSON、原图），站内用的是处理过的 src/assets/
+raw/
+# 本机工具的杂项
+.mimosa/
+src/assets/fonts/.charset
+*.log
+Thumbs.db
+.DS_Store
