@@ -202,6 +202,8 @@ async function buildOnce({ quiet = false } = {}) {
   dbg('rm dist');
   await mkdir(DIST, { recursive: true });
   await copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
+  // src/static/ 里的文件原样拷到站点根：搜索引擎的验证文件（google…html 等）放这里
+  if (existsSync(path.join(SRC, 'static'))) await copyDir(path.join(SRC, 'static'), DIST);
   dbg('copy assets');
   for (const { file, html } of added) {
     const out = path.join(DIST, file);

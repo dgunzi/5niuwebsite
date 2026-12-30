@@ -26,7 +26,9 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 BASE = "http://localhost:4173/"
-PAGES = sorted(p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html"))
+# 搜索引擎验证文件（google….html）不是页面：没有标题/字体，也不该有 canonical，跳过
+VERIFICATION_FILES = re.compile(r"^(google[a-z0-9]+|[a-z0-9]+-verification[a-z0-9]*)\.html$", re.I)
+PAGES = sorted(p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html") if not VERIFICATION_FILES.match(p.name))
 problems: list[str] = []
 
 
