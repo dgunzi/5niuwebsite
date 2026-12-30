@@ -37,7 +37,7 @@ export default {
 
   // 发布后的正式地址（末尾不带斜杠）。GitHub Pages 形如 https://<用户名>.github.io/<仓库名>。
   // 填了才会输出 canonical、sitemap.xml、robots.txt 和分享卡片里的绝对地址——想被搜索引擎收录，这个必填。
-  url: '',
+  url: 'https://dgunzi.github.io/5niuwebsite',
   // 搜索引擎站长平台的 meta 验证码：注册后把 content 填进来（Google Search Console / 百度站长平台）
   verification: { google: '', baidu: '' },
 
